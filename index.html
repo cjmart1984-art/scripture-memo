@@ -76,6 +76,18 @@ textarea:focus{border-color:#7dabe0}
 </style>
 </head>
 <body>
+<div id="sm_lock" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#16304f;display:flex;align-items:center;justify-content:center;z-index:9999">
+  <div style="background:#fff;border-radius:18px;padding:38px 32px;max-width:320px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+    <div style="font-size:44px;margin-bottom:12px">🔐</div>
+    <div style="font-size:18px;font-weight:700;color:#16304f;margin-bottom:5px">성구 암송 훈련</div>
+    <div style="font-size:12.5px;color:#64748b;margin-bottom:26px">요한계시록 5구절 · 시험일 9/19</div>
+    <input id="sm_pw" type="password" placeholder="비밀번호 입력" maxlength="10"
+      onkeydown="if(event.key==='Enter')smUnlock()"
+      style="width:100%;padding:13px;border:1.5px solid #dbe3ec;border-radius:10px;font-size:22px;text-align:center;font-family:inherit;outline:none;letter-spacing:0.4em;background:#f8fafc;color:#16304f">
+    <div id="sm_err" style="font-size:12px;color:#dc2626;margin-top:9px;height:18px;font-weight:600"></div>
+    <button onclick="smUnlock()" style="width:100%;margin-top:8px;padding:13px;background:#16304f;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">열기</button>
+  </div>
+</div>
 <div class="wrap"><div id="root"></div></div>
 <script>
 "use strict";
@@ -373,6 +385,29 @@ function bind(s){
 
 load();
 render();
+</script>
+
+<script>
+(function(){
+  if(sessionStorage.getItem('sm_auth')==='ok'){
+    document.getElementById('sm_lock').style.display='none';
+  } else {
+    setTimeout(function(){ document.getElementById('sm_pw').focus(); },100);
+  }
+})();
+function smUnlock(){
+  var v=document.getElementById('sm_pw').value;
+  if(v==='1189'){
+    sessionStorage.setItem('sm_auth','ok');
+    document.getElementById('sm_lock').style.display='none';
+  } else {
+    var e=document.getElementById('sm_err');
+    e.textContent='비밀번호가 틀립니다';
+    document.getElementById('sm_pw').value='';
+    document.getElementById('sm_pw').focus();
+    setTimeout(function(){e.textContent='';},2000);
+  }
+}
 </script>
 </body>
 </html>
